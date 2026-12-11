@@ -48,6 +48,10 @@ class MecanumChassis:
         self._direction = 0
         self._angular_rate = 0
 
+    def stop(self):
+        """Stop the motors."""
+        self.reset()
+
     def set_velocity(self, velocity, direction, angular_rate, fake=False):
         """
         Use polar coordinates to control moving
