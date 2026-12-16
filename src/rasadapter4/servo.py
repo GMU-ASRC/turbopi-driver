@@ -97,25 +97,20 @@ class I2CServo:
             pulse = clamp(pulse, self.min_pulse, self.max_pulse)
         pulse = int(round(pulse))
         if use_time is None:
-            data = [
-                self.register,
-                pulse.to_bytes(1, 'little', signed=True)[0]
-            ]
-        else:
-            if use_time not in range(0, 30001):
-                raise ValueError("use_time must be in range(0, 30000)")
-            data = [
-                self.SERVO_CMD_REG,
-                1,
-                *list(use_time.to_bytes(2, 'little')),
-                int(self.index),
-                *list(pulse.to_bytes(2, 'little'))
-            ]
+            use_time = 0
+        elif use_time not in range(0, 30001):
+            raise ValueError("use_time must be in range(0, 30000)")
+        data = [
+            self.SERVO_CMD_REG,
+            1,
+            *list(use_time.to_bytes(2, 'little')),
+            int(self.index) + 1,
+            *list(pulse.to_bytes(2, 'little'))
+        ]
         msg = i2c_msg.write(self.address, data)
         with SMBus(self.bus_id) as bus:
-            bus.open(self.bus_id)
             bus.i2c_rdwr(msg)
-            bus.close()
+
         self._pulse = pulse
         try:
             self._deg = fmap(pulse, self.min_pulse, self.max_pulse, self.min_angle, self.max_angle)
