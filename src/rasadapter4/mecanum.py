@@ -7,6 +7,7 @@ This driver is for the mecanum drive on the Hiwonder Rasadapter 4.
     :members:
 """
 
+from warnings import warn
 
 from .motor import motors
 
@@ -112,3 +113,17 @@ class MecanumChassis:
             return velocity, direction
         else:
             return self.set_velocity(velocity, direction, 0)
+
+
+def get_default_chassis():
+    return MecanumChassis(4)
+
+
+#: The default chassis instance.
+chassis: MecanumChassis
+
+try:
+    chassis = get_default_chassis()
+except Exception as e:
+    chassis = None
+    warn(str(e), ImportWarning, stacklevel=2)

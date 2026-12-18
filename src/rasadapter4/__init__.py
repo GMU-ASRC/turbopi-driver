@@ -3,6 +3,7 @@ from .servo import I2CServo, servos
 from .sonar import I2CSonar, front_sonar
 from .buzzer import set_buzzer
 from .batteryadc import Battery, battery
+from .mecanum import MecanumChassis, chassis
 
 __all__ = [
     'I2CMotor',
@@ -14,4 +15,6 @@ __all__ = [
     'battery',
     'Battery',
     'front_sonar',
+    'MecanumChassis',
+    'chassis',
 ]
